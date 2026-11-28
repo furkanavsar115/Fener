@@ -9,6 +9,14 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: "8.7" }
-      - run: unzip -o Fener2.zip && cd proje && gradle assembleDebug
+      - run: |
+          unzip -o Fener2.zip
+          mkdir -p app/src/main/java/com/fener/app app/src/main/assets app/src/main/res/drawable
+          mv build.gradle app/
+          mv MainActivity.java app/src/main/java/com/fener/app/
+          mv index.html app/src/main/assets/
+          mv icon.png app/src/main/res/drawable/
+          mv AndroidManifest.xml app/src/main/
+          gradle assembleDebug
       - uses: actions/upload-artifact@v6
-        with: { name: Fener-APK, path: proje/app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: Fener-APK, path: app/build/outputs/apk/debug/app-debug.apk }
